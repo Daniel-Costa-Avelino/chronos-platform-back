@@ -1,14 +1,14 @@
 name: CI do projeto
 
 on:
-  push:
-    branches:
-      - main
-#  pull_request:
+#  push:
 #    branches:
 #      - main
-#      - develop
-#    types: [ opened, reopened ]
+  pull_request:
+    branches:
+      - main
+      - develop
+    types: [ opened, reopened ]
 
 jobs:
   build:
@@ -42,7 +42,7 @@ jobs:
         working-directory: ./tech
 
     steps:
-      - name: Checkout code
+      - name: Checkout codez
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
