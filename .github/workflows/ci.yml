@@ -13,6 +13,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./tech
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -29,6 +34,11 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./tech
+
     needs: build
     steps:
       - name: Checkout code
